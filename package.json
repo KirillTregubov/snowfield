@@ -1,0 +1,75 @@
+{
+  "name": "snowfield",
+  "version": "0.1.0",
+  "description": "Falling snow for any website. Rendered with WebGL2, in a worker in most browsers.",
+  "keywords": [
+    "animation",
+    "christmas",
+    "snow",
+    "snowfall",
+    "snowflakes",
+    "webgl",
+    "webgl2",
+    "winter",
+    "worker"
+  ],
+  "homepage": "https://snowfield.kirilltregubov.com",
+  "license": "MIT",
+  "author": "Kirill Tregubov (https://kirilltregubov.com)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KirillTregubov/snowfield.git"
+  },
+  "workspaces": [
+    "demo",
+    "playground/*"
+  ],
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "./dist/worker.js"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./worker.js": "./dist/worker.js",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "dev": "bun run --cwd demo dev",
+    "build": "tsdown",
+    "prepack": "tsdown",
+    "typecheck": "tsc && tsc -p src",
+    "lint": "oxlint --deny-warnings",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "check": "bun run format:check && bun run lint && bun run typecheck",
+    "test": "vitest run --dir tests/unit",
+    "test:package": "vitest run --dir tests/package",
+    "test:e2e": "bun run test:e2e:all --project=\"*chromium\"",
+    "test:e2e:all": "node tests/e2e/prepare.ts && playwright test",
+    "test:device": "node tests/e2e/prepare.ts && node tests/device/serve.ts",
+    "verify": "bun run check && bun run test && bun run test:package && bun run test:e2e:all",
+    "release": "release-it"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
+    "@types/pngjs": "^6.0.5",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "pngjs": "^7.0.0",
+    "publint": "^0.3.25",
+    "release-it": "^21.3.0",
+    "rolldown": "^1.6.0",
+    "tsdown": "^0.23.13",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}

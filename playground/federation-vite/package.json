@@ -1,0 +1,15 @@
+{
+  "name": "@playground/federation-vite",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --mode remote && vite build --mode host"
+  },
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "@module-federation/vite": "^1.26.3",
+    "vite": "^8.4.6"
+  }
+}

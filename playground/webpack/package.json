@@ -1,0 +1,17 @@
+{
+  "name": "@playground/webpack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "webpack serve --mode development",
+    "build": "webpack --mode production"
+  },
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "webpack": "^5.114.5",
+    "webpack-cli": "^8.0.0",
+    "webpack-dev-server": "^6.5.0"
+  }
+}

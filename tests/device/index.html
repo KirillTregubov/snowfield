@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>snowfield tests</title>
+<style>
+  body {
+    font: 14px system-ui;
+  }
+  iframe {
+    width: 100%;
+    height: 160px;
+    box-sizing: border-box;
+  }
+  td {
+    padding: 4px 8px;
+  }
+  .pass {
+    background: #cfc;
+  }
+  .fail {
+    background: #fcc;
+  }
+</style>
+<h1>Starting</h1>
+<iframe></iframe>
+<table></table>
+<script type="module">
+  const cases = CASES;
+  const heading = document.querySelector("h1");
+  const frame = document.querySelector("iframe");
+  const table = document.querySelector("table");
+  const report = (text) => fetch("/", { method: "POST", body: text }).catch(() => {});
+
+  /** Phones pause pages in the background, so a check may be interrupted. */
+  const attempt = ({ name, url }) =>
+    new Promise((resolve) => {
+      let began = false;
+      let interrupted = false;
+      const onHide = () => (interrupted = true);
+      const finish = (result) => {
+        clearTimeout(timer);
+        removeEventListener("message", onMessage);
+        document.removeEventListener("visibilitychange", onHide);
+        resolve({ ...result, interrupted });
+      };
+      const onMessage = ({ source, data }) => {
+        if (source !== frame.contentWindow) return;
+        if (data?.began === name) began = true;
+        if (data?.done === name) finish(data);
+      };
+      const timer = setTimeout(
+        () => finish({ ok: false, mode: began ? "no result" : "did not open" }),
+        20_000,
+      );
+      addEventListener("message", onMessage);
+      document.addEventListener("visibilitychange", onHide);
+      frame.src = url;
+    });
+
+  async function run(test) {
+    for (let tries = 1; ; tries++) {
+      while (document.hidden) await new Promise((resolve) => setTimeout(resolve, 200));
+      const result = await attempt(test);
+      if (!result.interrupted || tries === 4) return result;
+    }
+  }
+
+  report(`Started: ${navigator.userAgent}`);
+  let failed = 0;
+  for (const [i, test] of cases.entries()) {
+    heading.textContent = `Running ${i + 1} of ${cases.length}`;
+    const result = await run(test);
+    const pass = result.ok && result.mode === test.mode;
+    if (!pass) failed++;
+    const cells = [
+      pass ? "pass" : "FAIL",
+      test.app,
+      test.name,
+      result.mode === test.mode ? result.mode : `${result.mode}, not ${test.mode}`,
+      result.snow ? "snow" : "no snow",
+    ];
+    const row = table.insertRow();
+    row.className = pass ? "pass" : "fail";
+    for (const cell of cells) row.insertCell().textContent = cell;
+    report(cells.join("  "));
+  }
+  heading.textContent = `Done: ${cases.length - failed} passed, ${failed} failed`;
+  document.title = heading.textContent;
+  report(heading.textContent);
+</script>

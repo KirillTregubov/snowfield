@@ -1,0 +1,16 @@
+{
+  "name": "@playground/federation-rspack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "rspack build --mode production"
+  },
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.9.7",
+    "@rspack/cli": "^2.4.0",
+    "@rspack/core": "^2.4.0"
+  }
+}

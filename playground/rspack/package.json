@@ -1,0 +1,17 @@
+{
+  "name": "@playground/rspack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rspack serve --mode development",
+    "build": "rspack build --mode production"
+  },
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "@rspack/cli": "^2.4.0",
+    "@rspack/core": "^2.4.0",
+    "@rspack/dev-server": "^2.2.5"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "@playground/esbuild",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --splitting --format=esm --outdir=dist"
+  },
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

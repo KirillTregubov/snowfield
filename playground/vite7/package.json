@@ -1,0 +1,11 @@
+{
+  "name": "@playground/vite7",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "snowfield": "file:../.."
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  }
+}

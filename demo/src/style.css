@@ -1,0 +1,1298 @@
+@import "@fontsource-variable/familjen-grotesk";
+@import "./wordmark.css";
+
+:root {
+  /* The sky, from top to bottom, and the ground. */
+  --night: #13213b;
+  --dusk: #24406b;
+  --horizon: #40618f;
+  --snow: #e9f0f8;
+  /* Text, and white controls. */
+  --ink: #fff;
+  --ink-hover: #dce7f5;
+  --soft: #c9d6e8;
+  --gold: #ecc48d;
+  /* Laid over the sky, from faint to strong. */
+  --well: rgb(8 16 32 / 0.38);
+  --fill: rgb(255 255 255 / 0.12);
+  --fill-strong: rgb(255 255 255 / 0.22);
+  --line: rgb(255 255 255 / 0.28);
+  --line-strong: rgb(255 255 255 / 0.4);
+  --ring: rgb(255 255 255 / 0.6);
+  /* The fills without seeing through them, for what overlaps something. */
+  --solid: color-mix(in srgb, var(--ink) 14%, var(--night));
+  --solid-strong: color-mix(in srgb, var(--ink) 24%, var(--night));
+  /* The page reaches the edges of the screen. Text stays clear of the notch. */
+  --gutter: max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
+  --title: clamp(3.75rem, 10vw, 7.5rem);
+  --quick: 80ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* The height of the bar. */
+  --bar: 3.75rem;
+  /* Fits two numbers like -1.5 and 2.5. */
+  --number: 5rem;
+  /* The size of a copy button, and the space around it. */
+  --copy: 2rem;
+  --inset: 0.5rem;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+  color: var(--ink);
+  background: var(--night);
+  font:
+    100%/1.5 "Familjen Grotesk Variable",
+    system-ui,
+    sans-serif;
+}
+
+/* Keeps focused controls clear of the bar. */
+html {
+  scroll-padding-top: 4.5rem;
+  /* Safari enlarges some of the text when an iPhone is on its side. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  /* What can be tapped has its own pressed look. */
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(var(--night), var(--dusk) 60%, var(--horizon));
+}
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--night) 80%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--fill);
+}
+
+nav div {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  max-width: 72rem;
+  height: var(--bar);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+nav a {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.625rem;
+  line-height: 1.5rem;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  will-change: transform;
+}
+
+nav a:is(:hover, :active) {
+  background: var(--fill);
+}
+
+nav a:active {
+  transform: scale(0.97);
+}
+
+/* Lines the text up with the page, not the padding around it. */
+nav a:last-child {
+  margin-right: -0.625rem;
+}
+
+nav .name {
+  margin: 0 auto 0 -0.625rem;
+  font-size: 1.1875rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+nav svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentcolor;
+}
+
+/* The bar and the name appear as the large name scrolls away. Without support
+   for this, both always show. */
+@supports (animation-timeline: scroll()) and (timeline-scope: --title) {
+  body {
+    timeline-scope: --title;
+  }
+
+  h1 {
+    view-timeline: --title;
+    /* The large name leaves under the bar, not at the top of the window. */
+    view-timeline-inset: var(--bar) 0;
+  }
+
+  nav {
+    animation: bar linear both;
+    animation-timeline: scroll();
+    animation-range: 0 30px;
+  }
+
+  nav .name {
+    animation: name linear both;
+    animation-timeline: --title;
+    animation-range: exit 30% exit 55%;
+  }
+}
+
+@keyframes bar {
+  from {
+    background: transparent;
+    backdrop-filter: blur(0);
+    border-color: transparent;
+  }
+}
+
+@keyframes name {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+main {
+  display: grid;
+  grid-template:
+    "intro controls" auto "snippet controls" 1fr "freeze freeze" auto / minmax(0, 1fr)
+    clamp(21rem, 38%, 25rem);
+  gap: 2rem clamp(2.5rem, 7vw, 6rem);
+  width: 100%;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 3vh, 2rem) var(--gutter) 3rem;
+}
+
+header {
+  grid-area: intro;
+}
+
+.controls {
+  grid-area: controls;
+  /* Starts level with the text under the title. */
+  margin-top: calc(0.95 * var(--title) + 1.5rem);
+}
+
+/* Ends level with the controls. */
+.snippet {
+  grid-area: snippet;
+  display: flex;
+  flex-direction: column;
+}
+
+.freeze {
+  grid-area: freeze;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  white-space: nowrap;
+  margin-left: -0.04em;
+  font-size: var(--title);
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+a {
+  color: inherit;
+}
+
+/* A link in a sentence. */
+.link {
+  display: inline-block;
+  /* Fits the focus ring to the text and its underline without moving the text. */
+  margin: 0 -0.125rem -0.1875rem;
+  padding: 0 0.125rem 0.1875rem;
+  line-height: 1.25;
+  white-space: nowrap;
+  text-underline-offset: 0.2em;
+  will-change: transform;
+}
+
+.link:hover,
+.link:focus-visible,
+.link:active {
+  /* Fades the color of the text around it, so it works on any background. */
+  color: color-mix(in srgb, currentcolor 70%, transparent);
+}
+
+.link:active {
+  transform: scale(0.98);
+}
+
+a,
+button,
+input,
+pre {
+  transition: var(--quick);
+  transition-property:
+    color, background-color, border-color, text-decoration-color, box-shadow, transform;
+}
+
+a,
+[type="range"] {
+  border-radius: 0.25rem;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--ring);
+}
+
+/* A ring right against white would only make it look larger. */
+:is(button[aria-pressed="true"], #freeze, [type="checkbox"]:checked, [type="color"]):focus-visible {
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 5px var(--ring);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* High contrast mode hides shadows. */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+  }
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+.lead {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  font-size: 1.3125rem;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+.install {
+  max-width: 24rem;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  background: var(--well);
+  border-radius: 0.625rem;
+}
+
+[role="tablist"] {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--fill);
+}
+
+[role="tab"] {
+  position: relative;
+  flex: none;
+  min-height: 1.75rem;
+  padding: 0 0.75rem;
+  color: var(--soft);
+  font-size: 0.875rem;
+  /* Either would lift the box behind the text above the selected background. */
+  will-change: auto;
+}
+
+[role="tab"]:active:not([aria-disabled="true"]) {
+  transform: none;
+}
+
+[role="tab"],
+[role="tab"]:is(:hover, :active) {
+  background: none;
+}
+
+[role="tab"]:is(:hover, :active),
+[role="tab"][aria-selected="true"] {
+  color: var(--ink);
+}
+
+/* Under the selected background, which slides over it. */
+[role="tab"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  transition: background-color var(--quick);
+}
+
+[role="tab"]:is(:hover, :active)::before {
+  background: var(--solid);
+}
+
+[role="tablist"]:not([data-moving]) [aria-selected="true"]::before {
+  background: var(--solid-strong);
+}
+
+/* One background that moves between the tabs, once the script has placed it. */
+[data-moving]::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem var(--right) 0.25rem var(--left);
+  z-index: -1;
+  background: var(--solid-strong);
+  border-radius: 0.375rem;
+}
+
+/* The side in front arrives first, so it stretches on the way. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-moving] {
+    --front: 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    --back: 260ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  [data-moving="right"]::before {
+    transition:
+      left var(--back),
+      right var(--front);
+  }
+
+  [data-moving="left"]::before {
+    transition:
+      left var(--front),
+      right var(--back);
+  }
+}
+
+/* The list would cut off a ring around the tab. */
+[role="tab"]:focus-visible,
+[data-moving]:has(:focus-visible)::before {
+  box-shadow: inset 0 0 0 2px var(--ring);
+}
+
+/* The ring moves with the selected background instead of jumping ahead of it. */
+[data-moving]:has(:focus-visible) [role="tab"] {
+  box-shadow: none;
+}
+
+[role="tabpanel"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--inset) var(--inset) var(--inset) 1rem;
+}
+
+.facts {
+  margin-top: 0.75rem;
+  color: var(--soft);
+}
+
+#notice {
+  max-width: 30rem;
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+button {
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  color: inherit;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+  background: var(--fill);
+  border: 0;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  will-change: transform;
+}
+
+button:active:not([aria-disabled="true"]) {
+  transform: scale(0.97);
+}
+
+button:is(:hover, :active) {
+  background: var(--fill-strong);
+}
+
+button[aria-pressed="true"],
+#freeze {
+  color: var(--night);
+  background: var(--ink);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.actions button {
+  min-height: 2.75rem;
+  font-size: 1.0625rem;
+}
+
+#freeze {
+  min-width: 10rem;
+}
+
+button[aria-pressed="true"]:is(:hover, :active),
+#freeze:is(:hover, :active) {
+  background: var(--ink-hover);
+}
+
+#freeze[aria-disabled="true"] {
+  background: var(--soft);
+  cursor: default;
+}
+
+#presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 1rem 0 1.25rem;
+}
+
+/* Share the width, so they all fit on one line. */
+#presets button {
+  flex: auto;
+  padding: 0 0.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) var(--number);
+  gap: 0.75rem;
+  align-items: center;
+  min-height: 2.5rem;
+}
+
+.row:has([type="checkbox"]) {
+  grid-template-columns: 1fr auto;
+}
+
+.row:has([type="color"]) {
+  grid-template-columns: 1fr auto auto var(--number);
+}
+
+/* Keeps its place, so the code next to it doesn't move. */
+.row button[hidden] {
+  display: block;
+  visibility: hidden;
+}
+
+/* The options from here on change how the snow runs, not how it looks. */
+.row:has([name="respectReducedMotion"]) {
+  /* The last column matches the rows above, so the button ends with the sliders. */
+  grid-template-columns: 1fr auto minmax(42px, var(--number));
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Just enough room to stay on one line next to the button. */
+.row:has([name="respectReducedMotion"]) label {
+  margin-right: -0.25rem;
+  white-space: nowrap;
+}
+
+form button {
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  font-size: 0.8125rem;
+}
+
+input {
+  margin: 0;
+  cursor: pointer;
+}
+
+[type="range"] {
+  width: 100%;
+  height: 2rem;
+  background: none;
+  appearance: none;
+}
+
+[type="range"]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ink) var(--filled), var(--line) var(--filled));
+  border-radius: 2px;
+}
+
+[type="range"]::-moz-range-track {
+  height: 3px;
+  background: linear-gradient(90deg, var(--ink) var(--filled), var(--line) var(--filled));
+  border-radius: 2px;
+}
+
+[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--quick);
+  margin-top: -6.5px;
+  background: var(--ink);
+  border-radius: 50%;
+  appearance: none;
+}
+
+[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--quick);
+  background: var(--ink);
+  border: 0;
+  border-radius: 50%;
+}
+
+[type="range"]:hover::-webkit-slider-thumb {
+  transform: scale(1.125);
+}
+
+[type="range"]:hover::-moz-range-thumb {
+  transform: scale(1.125);
+}
+
+[type="range"]:active::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+[type="range"]:active::-moz-range-thumb {
+  transform: scale(1.25);
+}
+
+.choices {
+  display: flex;
+  grid-column: 2 / -1;
+  gap: 0.375rem;
+}
+
+.choices label {
+  display: grid;
+  place-items: center;
+  min-height: 1.75rem;
+  padding: 0 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  background: var(--fill);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.choices label:is(:hover, :active) {
+  background: var(--fill-strong);
+}
+
+.choices label:has(:checked) {
+  color: var(--night);
+  background: var(--ink);
+}
+
+.choices label:has(:focus-visible) {
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 5px var(--ring);
+}
+
+/* The label is what shows and what is pressed. */
+.choices input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Turning a dot changes nothing. It still works, to set it for flakes. */
+form:has([value="dot"]:checked) .row:has([name="spin"]) {
+  opacity: 0.5;
+}
+
+/* Two sliders on top of each other, which look like one with two handles. The high
+   one sits further right, so the handles are side by side when their values match. */
+.range {
+  /* A handle, and the focus ring on one side of it. */
+  --apart: 21px;
+  position: relative;
+  display: grid;
+  height: 2rem;
+  border-radius: 0.375rem;
+}
+
+.range::before {
+  /* Where the middle of each handle is. It stops half a handle from the ends. */
+  --travel: calc(100% - 16px - var(--apart));
+  --from: calc(8px + var(--travel) * var(--low));
+  --to: calc(8px + var(--apart) + var(--travel) * var(--high));
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1.5px) 0;
+  background: linear-gradient(
+    90deg,
+    var(--line) var(--from),
+    var(--ink) var(--from) var(--to),
+    var(--line) var(--to)
+  );
+  border-radius: 2px;
+}
+
+.range input {
+  /* Halfway between where the two handles would be if they weren't kept apart. */
+  --middle: calc(8px + (100% - 16px) * (var(--low) + var(--high)) / 2);
+  grid-area: 1 / 1;
+  width: calc(100% - var(--apart));
+}
+
+/* Cuts what can be pressed, so each half of the track moves the handle in it. The
+   halves overlap enough to fit a focus ring, but not to cover the other handle. */
+.range .low {
+  clip-path: inset(0 calc(100% - var(--middle) - var(--apart) / 2 - 2.5px) 0 -8px);
+}
+
+.range .high {
+  margin-left: var(--apart);
+  clip-path: inset(0 -8px 0 calc(var(--middle) - var(--apart) / 2 - 2.5px));
+}
+
+.range input::-webkit-slider-runnable-track {
+  background: none;
+}
+
+.range input::-moz-range-track {
+  background: none;
+}
+
+/* The ring goes on the handle, to tell which of the two has focus. */
+.range input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.range input:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 5px var(--ring);
+  /* Only shows in high contrast mode, which hides shadows. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.range input:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px var(--night),
+    0 0 0 5px var(--ring);
+  /* Only shows in high contrast mode, which hides shadows. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.numbers {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  /* Lines the digits up with the rows below. */
+  margin-right: -0.25rem;
+}
+
+.numbers [type="number"] {
+  /* Two long numbers reach into the gap before them instead of being cut off. */
+  flex: none;
+  width: 2rem;
+}
+
+/* The fixed width is for browsers without this. */
+@supports (field-sizing: content) {
+  .numbers [type="number"] {
+    field-sizing: content;
+    width: auto;
+    min-width: 1ch;
+    /* Fits a number like -4.5, and scrolls while a longer one is typed. */
+    max-width: 2.5rem;
+  }
+}
+
+[type="number"] {
+  /* Lines the digits up with the edge, not the padding around them. */
+  width: calc(100% + 0.25rem);
+  padding: 0.125rem 0.25rem;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  background: none;
+  border: 0;
+  border-radius: 0.25rem;
+  cursor: text;
+  /* Hides the arrow buttons. The arrow keys still work. */
+  appearance: textfield;
+}
+
+[type="number"]::-webkit-inner-spin-button,
+[type="number"]::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+[type="number"]:is(:hover, :active, :focus) {
+  background: var(--well);
+}
+
+/* Whole pixels, or the gaps around the handle round to different sizes. For the
+   same reason the handle moves with `left`, as `transform` skips the rounding. */
+[type="checkbox"] {
+  position: relative;
+  justify-self: end;
+  width: 42px;
+  height: 24px;
+  background: var(--line);
+  border-radius: 1rem;
+  appearance: none;
+}
+
+[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 50%;
+  transition: var(--quick);
+  transition-property: left, background-color;
+}
+
+[type="checkbox"]:is(:hover, :active) {
+  background: var(--line-strong);
+}
+
+[type="checkbox"]:checked {
+  background: var(--ink);
+}
+
+[type="checkbox"]:checked:is(:hover, :active) {
+  background: var(--ink-hover);
+}
+
+[type="checkbox"]:checked::before {
+  left: 21px;
+  background: var(--dusk);
+}
+
+/* High contrast mode drops the backgrounds, so leave it the browser's own. */
+@media (forced-colors: active) {
+  [type="checkbox"] {
+    appearance: auto;
+  }
+
+  [type="checkbox"]::before {
+    content: none;
+  }
+}
+
+/* It drops these too, which hid the sliders, the buttons' edges and which
+   preset is on. */
+@media (forced-colors: active) {
+  button {
+    border: 1px solid ButtonBorder;
+  }
+
+  [data-moving]::before {
+    content: none;
+  }
+
+  button[aria-pressed="true"],
+  .install [role="tab"][aria-selected="true"] {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  [type="range"]::-webkit-slider-runnable-track {
+    background: CanvasText;
+  }
+
+  [type="range"]::-moz-range-track {
+    background: CanvasText;
+  }
+
+  .choices label {
+    border: 1px solid ButtonBorder;
+  }
+
+  .choices label:has(:checked) {
+    color: HighlightText;
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+
+  .range::before {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  [type="range"]::-webkit-slider-thumb {
+    background: Highlight;
+  }
+
+  [type="range"]::-moz-range-thumb {
+    background: Highlight;
+  }
+}
+
+form output {
+  /* Ends where the sliders end. */
+  text-align: right;
+}
+
+form output code {
+  color: inherit;
+}
+
+[type="color"] {
+  justify-self: end;
+  width: 42px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0.375rem;
+  appearance: none;
+}
+
+[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+/* The border is part of the swatch, so there's no gap between them. It keeps a
+   color like the page's own visible. */
+[type="color"]::-webkit-color-swatch {
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+}
+
+[type="color"]::-moz-color-swatch {
+  border: 1px solid var(--line-strong);
+  border-radius: 0.375rem;
+}
+
+.copy {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--copy);
+  height: var(--copy);
+  min-height: 0;
+  padding: 0;
+  /* Solid, as code scrolls under it. */
+  background: var(--solid);
+  /* Slower to spring back than the other buttons, so the press is felt while the
+     icon changes. */
+  transition:
+    background-color var(--quick),
+    box-shadow var(--quick),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.copy:is(:hover, :active) {
+  background: var(--solid-strong);
+}
+
+/* The icons share a place. One fades out as the next fades in, and the blur makes
+   it look like one icon changing instead of two overlapping. */
+.copy svg {
+  grid-area: 1 / 1;
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentcolor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: 300ms cubic-bezier(0.2, 0, 0, 1);
+  transition-property: opacity, filter, transform;
+}
+
+.copy:not([data-state]) svg:not(.idle),
+.copy[data-state="copied"] svg:not(.copied),
+.copy[data-state="failed"] svg:not(.failed) {
+  opacity: 0;
+}
+
+/* With reduced motion, they only fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .copy:not([data-state]) svg:not(.idle),
+  .copy[data-state="copied"] svg:not(.copied),
+  .copy[data-state="failed"] svg:not(.failed) {
+    filter: blur(4px);
+    transform: scale(0.25);
+  }
+}
+
+.code {
+  position: relative;
+  display: flex;
+  flex: 1;
+  margin-top: 0.75rem;
+  background: var(--well);
+  border-radius: 0.625rem;
+}
+
+.code .copy {
+  position: absolute;
+  top: var(--inset);
+  right: var(--inset);
+}
+
+pre {
+  flex: 1;
+  min-width: 0;
+  /* Room for a preset, so choosing one does not move the page. */
+  min-height: 14rem;
+  margin: 0;
+  /* Centers the first line on the button. */
+  padding: calc(var(--inset) + (var(--copy) - 1.6em) / 2) 0
+    calc(var(--inset) + (var(--copy) - 1.6em) / 2) 1rem;
+  overflow-x: auto;
+  line-height: 1.6;
+  border-radius: inherit;
+}
+
+/* Space after the longest line, so it can scroll out from under the button. */
+pre code {
+  display: block;
+  box-sizing: border-box;
+  width: max-content;
+  min-width: 100%;
+  padding-right: calc(var(--copy) + 2 * var(--inset));
+}
+
+/* Colors based on the Night Owl theme, made for navy. */
+code {
+  color: #d6deeb;
+}
+
+.token.keyword,
+.token.operator {
+  color: #c792ea;
+}
+
+.token.function {
+  color: #82aaff;
+}
+
+/* An option set to a function is still an option. */
+.token.literal-property,
+.token.function-variable,
+.token.object {
+  color: #7fdbca;
+}
+
+.token.property-access {
+  color: #baebe2;
+}
+
+.token.string {
+  color: var(--gold);
+}
+
+.token.number,
+.token.boolean {
+  color: #f78c6c;
+}
+
+.token.punctuation {
+  color: #a2b4cc;
+}
+
+.freeze {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
+  gap: 2rem clamp(2.5rem, 7vw, 6rem);
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 3rem;
+  border-top: 1px solid var(--line);
+}
+
+.freeze p {
+  max-width: 23rem;
+  margin-top: 0.75rem;
+  text-wrap: pretty;
+}
+
+/* The two lines' names share a box, so they wrap together. */
+.legend,
+.legend div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.legend {
+  justify-content: space-between;
+}
+
+.legend :is(.page-key, .snow-key)::before {
+  content: "";
+  display: inline-block;
+  width: 0.875rem;
+  height: 3px;
+  margin-right: 0.375rem;
+  vertical-align: middle;
+  background: var(--ink);
+  border-radius: 2px;
+}
+
+.legend .page-key::before {
+  background: var(--gold);
+}
+
+#waits {
+  display: block;
+  width: 100%;
+  height: 9rem;
+  margin: 0.375rem 0 0.75rem;
+  background: var(--well);
+  border-radius: 0.25rem;
+}
+
+#result {
+  max-width: none;
+  /* Room for the text, so showing it does not move the page. */
+  min-height: 1.5em;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+footer {
+  margin-top: auto;
+}
+
+footer img {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 17.5vw, 40rem);
+  object-fit: cover;
+  /* Keep the first foreground pine on the right in view on narrow screens. */
+  object-position: min(54%, 100% + 32.3rem) 100%;
+}
+
+footer p {
+  --ring: color-mix(in srgb, var(--night) 60%, transparent);
+  /* Reaches under the image, or Safari can show a hairline of the sky between them. */
+  margin-top: -1px;
+  padding: calc(0.5rem + 1px) var(--gutter) max(2rem, env(safe-area-inset-bottom));
+  color: var(--night);
+  text-align: center;
+  background: var(--snow);
+}
+
+/* Safari on iOS colors its top and bottom bars from the background color of what
+   is fixed to that edge, and skips anything 10px or shorter. These are all
+   padding, with the background only behind their empty content, so Safari finds a
+   color but none of it is painted. */
+.bar-color {
+  display: none;
+}
+
+@supports (-webkit-touch-callout: none) {
+  .bar-color {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 2147483647;
+    height: 0;
+    padding-top: 12px;
+    pointer-events: none;
+    background-color: var(--night);
+    background-clip: content-box;
+  }
+
+  .bar-color.bottom {
+    inset: auto 0 0;
+  }
+
+  /* The root is what shows when scrolling past the end. */
+  .at-footer,
+  .at-footer .bar-color.bottom {
+    background-color: var(--snow);
+  }
+}
+
+@media (max-width: 50rem) {
+  main {
+    grid-template: "intro" auto "controls" auto "snippet" auto "freeze" auto / minmax(0, 1fr);
+    row-gap: 2.5rem;
+    /* The sky above the mountains is already empty. */
+    padding-bottom: 1rem;
+  }
+
+  .controls {
+    /* Longer sliders look out of place next to the text. */
+    max-width: 25rem;
+    margin-top: 0;
+  }
+
+  .freeze {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 1rem;
+  }
+
+  pre {
+    min-height: 0;
+    font-size: 0.8125rem;
+  }
+
+  pre code {
+    font-size: inherit;
+  }
+}
+
+/* The longest text takes two lines here. */
+@media (max-width: 23.75rem) {
+  #result {
+    min-height: 3em;
+  }
+}
+
+/* Too narrow for one line, so the slider or button goes below the name. The
+   presets do fit, a little smaller. */
+@media (max-width: 22.75rem) {
+  #presets {
+    gap: 0.25rem;
+  }
+
+  #presets button {
+    font-size: 0.8125rem;
+  }
+
+  .row:has([type="range"]),
+  .row:has([name="respectReducedMotion"]) {
+    grid-template-columns: 1fr var(--number);
+    row-gap: 0;
+    padding-bottom: 0.5rem;
+  }
+
+  .row > [type="range"],
+  .row .range,
+  .row:has([name="respectReducedMotion"]) button {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+
+  .row:has([name="respectReducedMotion"]) button {
+    justify-self: start;
+    margin-top: 0.375rem;
+  }
+}
+
+/* Only with a large font on a phone, where these would run off the side. */
+@media (max-width: 19rem) {
+  :root {
+    --title: min(3.75rem, 20vw);
+  }
+
+  nav div,
+  [role="tabpanel"] {
+    flex-wrap: wrap;
+  }
+
+  nav div {
+    height: auto;
+    min-height: var(--bar);
+  }
+
+  nav svg {
+    display: none;
+  }
+
+  .link,
+  button {
+    white-space: normal;
+  }
+
+  #freeze {
+    min-width: 0;
+  }
+
+  .row label,
+  .row:has([name="respectReducedMotion"]) label {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .row:has([type="color"]) {
+    grid-template-columns: minmax(0, 1fr) var(--number);
+  }
+
+  .row:has([type="color"]) :is(output, button) {
+    grid-row: 2;
+    justify-self: start;
+  }
+
+  .row:has([type="color"]) button {
+    grid-row: 3;
+  }
+
+  .row:has([type="color"]) button[hidden] {
+    display: none;
+  }
+
+  .row:has([name="respectReducedMotion"]) {
+    grid-template-columns: minmax(0, 1fr) var(--number);
+  }
+}
+
+@media (pointer: coarse) {
+  /* Easier to tap without looking any larger. */
+  .copy::after {
+    content: "";
+    position: absolute;
+    inset: -0.375rem;
+  }
+
+  [role="tab"]::after {
+    content: "";
+    position: absolute;
+    inset: -0.25rem 0;
+  }
+
+  .row {
+    min-height: 2.75rem;
+  }
+}

@@ -1,0 +1,41 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  # Manual dispatches are dry runs.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    # Long enough for CI, which can wait a while for a Mac.
+    timeout-minutes: 45
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The push to main starts CI on the same commit, a moment before or after this.
+      - name: Wait for CI to pass
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: .github/wait-for-ci.sh
+      - uses: ./.github/actions/setup
+        with:
+          registry-url: https://registry.npmjs.org
+      - name: Check that the tag matches package.json
+        if: github.event_name == 'push'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p 'require("./package.json").version')"
+      - name: Rehearse
+        if: github.event_name != 'push'
+        run: npm stage publish --dry-run
+      # Staged versions can't be installed until a maintainer approves them on npm.
+      - name: Stage on npm
+        if: github.event_name == 'push'
+        run: npm stage publish

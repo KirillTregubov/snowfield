@@ -1,0 +1,31 @@
+/* Keep the real letter selectable and replace just its dot. */
+.flake-i {
+  position: relative;
+  display: inline-block;
+  color: transparent;
+  background: linear-gradient(transparent 37%, white 37%) text;
+}
+
+.flake-i::after {
+  content: "";
+  position: absolute;
+  top: 0.18em;
+  left: calc(50% + 0.0225em);
+  width: 0.18em;
+  height: 0.18em;
+  transform: translateX(-50%);
+  background: url("./flake.svg") center / contain no-repeat;
+}
+
+/* High contrast mode would bring the dot back, so use its text color by hand. */
+@media (forced-colors: active) {
+  .flake-i {
+    background-image: linear-gradient(transparent 37%, CanvasText 37%);
+    forced-color-adjust: none;
+  }
+
+  .flake-i::after {
+    background: CanvasText;
+    mask: url("./flake.svg") center / contain no-repeat;
+  }
+}

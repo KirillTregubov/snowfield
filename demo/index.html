@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>snowfield: falling snow for any website</title>
+    <meta name="description" content="Falling snow for any website." />
+    <meta name="theme-color" content="#13213b" />
+    <link rel="canonical" href="https://snowfield.kirilltregubov.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="snowfield" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://snowfield.kirilltregubov.com/" />
+    <meta property="og:title" content="snowfield" />
+    <meta property="og:description" content="Falling snow for any website." />
+    <meta property="og:image" content="https://snowfield.kirilltregubov.com/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The word snowfield in falling snow" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@KirillTregubov_" />
+    <meta name="twitter:creator" content="@KirillTregubov_" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <meta name="apple-mobile-web-app-title" content="snowfield" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <nav aria-label="Project">
+      <div>
+        <a class="name" href="/">snowfield</a>
+        <a href="https://github.com/KirillTregubov/snowfield"
+          ><svg viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"
+            /></svg
+          >GitHub</a
+        >
+        <a href="https://www.npmjs.com/package/snowfield"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474c.977 0 1.763-.786 1.763-1.763V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456L12.04 19.17H5.113z"
+            /></svg
+          >npm</a
+        >
+      </div>
+    </nav>
+    <main>
+      <header>
+        <h1 aria-label="snowfield">snowf<span class="flake-i">i</span>eld</h1>
+        <p class="lead">Falling snow for any website.</p>
+        <div class="install">
+          <div role="tablist" aria-label="Package manager">
+            <button
+              type="button"
+              role="tab"
+              id="tab-npm"
+              aria-controls="install-panel"
+              aria-selected="true"
+              data-command="npm install snowfield"
+            >
+              npm
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-pnpm"
+              aria-controls="install-panel"
+              aria-selected="false"
+              tabindex="-1"
+              data-command="pnpm add snowfield"
+            >
+              pnpm
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-bun"
+              aria-controls="install-panel"
+              aria-selected="false"
+              tabindex="-1"
+              data-command="bun add snowfield"
+            >
+              bun
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-vite-plus"
+              aria-controls="install-panel"
+              aria-selected="false"
+              tabindex="-1"
+              data-command="vp add snowfield"
+            >
+              vite+
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-yarn"
+              aria-controls="install-panel"
+              aria-selected="false"
+              tabindex="-1"
+              data-command="yarn add snowfield"
+            >
+              yarn
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-nub"
+              aria-controls="install-panel"
+              aria-selected="false"
+              tabindex="-1"
+              data-command="nub add snowfield"
+            >
+              nub
+            </button>
+          </div>
+          <div id="install-panel" role="tabpanel" aria-labelledby="tab-npm">
+            <code id="install"
+              ><span class="token function">npm</span>
+              <span class="token string">install snowfield</span></code
+            >
+            <button
+              type="button"
+              class="copy"
+              data-copy="#install"
+              aria-label="Copy the install command"
+            >
+              <svg class="idle" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" />
+              </svg>
+              <svg class="copied" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m3 8.5 3.5 3.5L13 4.5" />
+              </svg>
+              <svg class="failed" viewBox="0 0 16 16" aria-hidden="true">
+                <path d="m4 4 8 8m0-8-8 8" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="facts">
+          6.5 KB gzipped, no dependencies.
+          <a class="link" href="https://github.com/KirillTregubov/snowfield#readme"
+            >Read the docs on GitHub</a
+          >.
+        </p>
+        <p id="notice" role="status" hidden></p>
+      </header>
+
+      <section class="controls" aria-labelledby="controls-title">
+        <h2 id="controls-title">Change the weather</h2>
+        <div id="presets" role="group" aria-label="Presets"></div>
+        <form></form>
+      </section>
+
+      <section class="snippet" aria-labelledby="snippet-title">
+        <h2 id="snippet-title">Use this snow</h2>
+        <div class="code">
+          <pre
+            tabindex="0"
+            role="group"
+            aria-label="Code for this snow"
+          ><code id="code"></code></pre>
+          <button type="button" class="copy" data-copy="#code" aria-label="Copy the code">
+            <svg class="idle" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5.5 5.5h8v8h-8zM10.5 5.5v-3h-8v8h3" />
+            </svg>
+            <svg class="copied" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m3 8.5 3.5 3.5L13 4.5" />
+            </svg>
+            <svg class="failed" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="m4 4 8 8m0-8-8 8" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="freeze" aria-labelledby="freeze-title">
+        <div>
+          <h2 id="freeze-title">Freeze the page.<br /><span>The snow keeps falling.</span></h2>
+          <p>
+            This blocks the page for two seconds, so buttons stop responding. Each peak is a late
+            frame. The taller it is, the longer the wait.
+          </p>
+          <div class="actions">
+            <button type="button" id="freeze">Freeze the page</button
+            ><button type="button" id="use-worker" hidden>Use a worker</button>
+          </div>
+        </div>
+        <div>
+          <div class="legend">
+            <span>Time between frames</span>
+            <div>
+              <span class="page-key">Page</span>
+              <span class="snow-key" id="snow-label">Snow</span>
+            </div>
+          </div>
+          <canvas id="waits" aria-hidden="true"></canvas>
+          <p id="result" role="status"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <img src="/landscape.svg" alt="" width="2400" height="420" />
+      <p>
+        Made with ❤️ by <a class="link" href="https://kirilltregubov.com">Kirill Tregubov</a>. MIT
+        licensed.
+      </p>
+    </footer>
+    <p id="announcement" class="visually-hidden" role="status"></p>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

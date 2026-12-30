@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.env*
+.DS_Store
+.next/
+.parcel-cache/
+.mf/
+.__mf__temp/
+test-results/
