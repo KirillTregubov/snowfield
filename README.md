@@ -4,7 +4,7 @@
 
 **[Try the demo](https://snowfield.kirilltregubov.com)**
 
-Falling snow for any website. It's drawn with WebGL2 in a web worker, so a busy page doesn't make it stutter. [Safari](#browser-support) draws it on the page instead.
+Falling snow for any website, with components for React, Vue, Svelte and Solid. It's drawn with WebGL2 in a web worker, so a busy page doesn't make it stutter. [Safari](#browser-support) draws it on the page instead.
 
 6.5 KB gzipped · no dependencies · clicks pass through · hidden from screen readers · pauses out of view · respects `prefers-reduced-motion`
 
@@ -15,6 +15,8 @@ npm install snowfield
 ```
 
 ## Usage
+
+Using React, Vue, Svelte or Solid? There's a [component](#frameworks) for each.
 
 Call `createSnow` with the element to show snow on. Use `document.body` for the whole window.
 
@@ -78,6 +80,103 @@ if (element) createSnow(element);
 
 ```html
 <div id="snow" style="position: fixed; inset: 0; z-index: 10; pointer-events: none"></div>
+```
+
+## Frameworks
+
+Each framework has a `Snow` component that takes the same [options](#createsnowelement-options) as props. You can change any of them later except `worker` and `workerUrl`.
+
+Server rendering works too. The server sends an empty `<div>`, and the snow starts in the browser.
+
+### React
+
+Works with React 18 and 19.
+
+```jsx
+import { Snow } from "snowfield/react";
+
+<Snow style={{ position: "fixed" }} opacity={0.6} />;
+```
+
+### Vue
+
+Works with Vue 3.2.25 and up.
+
+```vue
+<script setup>
+import { Snow } from "snowfield/vue";
+</script>
+
+<template>
+  <Snow style="position: fixed" :opacity="0.6" />
+</template>
+```
+
+### Svelte
+
+Works with Svelte 5.
+
+```svelte
+<script>
+  import { Snow } from "snowfield/svelte";
+</script>
+
+<Snow style="position: fixed" opacity={0.6} />
+```
+
+### Solid
+
+Works with Solid 2. For Solid 1.7.2 and up, import from `snowfield/solid1` instead.
+
+```jsx
+import { Snow } from "snowfield/solid";
+
+<Snow style={{ position: "fixed" }} opacity={0.6} />;
+```
+
+### Placing the component
+
+The examples from here on are for React, but every framework has the same props. Clicks always go through the component to what's underneath.
+
+**Over the whole window:** use `position: fixed`, as in the examples above. If something on the page covers the snow, add a `z-index`.
+
+**Inside an element:** put `<Snow>` in it without a `style`, and give the element a `position`, such as `relative`.
+
+```jsx
+<div style={{ position: "relative" }}>
+  Your content
+  <Snow />
+</div>
+```
+
+**Behind your content:** add a `z-index` of `-1`. Set the page's background on `html`, because one on `body` or a wrapper can cover the snow.
+
+```jsx
+<Snow style={{ position: "fixed", zIndex: -1 }} />
+```
+
+### Hiding the snow
+
+If you remove the component, the snow disappears at once. To fade it out instead, use `hidden`:
+
+```jsx
+<Snow hidden={!snowing} />
+```
+
+### Using the snow object
+
+Use `onCreate` to get the snow object, such as to know when it has started. In Vue, it's `@create`.
+
+```jsx
+<Snow onCreate={async (snow) => console.log(await snow.ready)} />
+```
+
+It's the same object that `createSnow` [returns](#createsnowelement-options), so you can also call `hide()` and `show()`. Leave `update()` and `destroy()` to the component.
+
+Its type is `Snowfield`:
+
+```ts
+import type { Snowfield } from "snowfield/react";
 ```
 
 ## Reference
@@ -163,6 +262,12 @@ If a worker can't be used, the page draws the snow instead. It looks the same, b
 Safari, and every browser on iOS, draws on the page by default. Safari doesn't sync a worker's frames with the screen, so the snow would stutter even when the page isn't busy. Set `worker` to `true` to use one anyway, or to `false` to draw on the page in every browser.
 
 The package is ESM only. `require()` needs Node 20.19+ or 22.12+.
+
+Parcel 2 ignores `exports` in packages by default. `snowfield` itself works anyway, but framework imports such as `snowfield/react` need this in your app's `package.json`:
+
+```json
+{ "@parcel/resolver-default": { "packageExports": true } }
+```
 
 ## Hosting the worker yourself
 

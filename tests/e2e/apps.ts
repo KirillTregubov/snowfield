@@ -17,10 +17,45 @@ export interface App {
   cdn?: boolean;
   /** The worker file can't be used here, so it starts from text. */
   noWorkerFile?: boolean;
+  /** Shows the snow with a framework's component. */
+  component?: boolean;
+  /** Its HTML comes from a server or build, with the component in it. */
+  prerendered?: boolean;
+  /** The same as another app apart from the framework's version. */
+  oldest?: boolean;
 }
 
 const x = "bun x --no-install";
 const files = `node ${join(import.meta.dirname, "static.ts")} PORT`;
+
+/** A framework's playground: rendered in the browser in dev, and first on a server in the build. */
+const component = (playground: string): App[] => [
+  {
+    name: `${playground}-dev`,
+    playground,
+    serve: `${x} vite --port PORT --strictPort`,
+    component: true,
+  },
+  {
+    name: `${playground}-build`,
+    playground,
+    build: "bun run build",
+    serve: `${files} dist`,
+    component: true,
+    prerendered: true,
+  },
+  {
+    // The oldest version in `peerDependencies`.
+    name: `${playground}-oldest`,
+    playground,
+    build: "bun run build",
+    serve: `${files} dist`,
+    dependencies: `${playground}-oldest`,
+    component: true,
+    prerendered: true,
+    oldest: true,
+  },
+];
 
 export const apps: App[] = [
   // No build tool.
@@ -66,18 +101,24 @@ export const apps: App[] = [
     name: "next-dev",
     playground: "next",
     serve: `${x} next dev --port PORT --hostname localhost`,
+    component: true,
+    prerendered: true,
   },
   {
     name: "next-build",
     playground: "next",
     build: `${x} next build`,
     serve: `${x} next start --port PORT --hostname localhost`,
+    component: true,
+    prerendered: true,
   },
   {
     name: "next-build-webpack",
     playground: "next",
     build: `${x} next build --webpack`,
     serve: `${x} next start --port PORT --hostname localhost`,
+    component: true,
+    prerendered: true,
   },
 
   {
@@ -141,6 +182,12 @@ export const apps: App[] = [
     // It uses the page's own copy of the library, so the worker file loads.
     cdn: true,
   },
+
+  ...component("react"),
+  ...component("vue"),
+  ...component("svelte"),
+  ...component("solid"),
+  ...component("solid1"),
 ];
 
 export const portOf = (app: App): number => 4700 + apps.indexOf(app);

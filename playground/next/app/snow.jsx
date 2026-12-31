@@ -1,29 +1,32 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { createSnow } from "snowfield";
+import { useEffect, useState } from "react";
+import { Snow as Snowfield } from "snowfield/react";
+import { onCreate, options as initial } from "./options";
+
+const style = { position: "relative", width: 200, height: 100, background: "#000" };
 
 export function Snow() {
-  const ref = useRef(null);
+  const [options, setOptions] = useState(initial);
+  const [density, setDensity] = useState(4000);
+  const [size, setSize] = useState([0.5, 1]);
   useEffect(() => {
-    const host = ref.current;
-    const params = new URLSearchParams(location.search);
-    const snow = createSnow(host, {
-      density: 4000,
-      speed: 10,
-      ...JSON.parse(params.get("settings") ?? "{}"),
-      worker: params.get("worker") !== "false",
-      workerUrl: params.get("workerUrl") ?? undefined,
-    });
-    window.snow = snow;
-    if (params.has("stop")) snow.destroy();
-    let current = true;
-    snow.ready.then((mode) => current && (host.dataset.mode = mode));
-    return () => {
-      current = false;
-      snow.destroy();
-    };
+    // The tests change the component from outside.
+    window.setOptions = setOptions;
+    window.setDensity = setDensity;
+    window.setLargest = (next) => setSize(([smallest]) => [smallest, next]);
   }, []);
-  const style = { position: "relative", width: 200, height: 100, background: "#000" };
-  return <div id="snow" ref={ref} style={style} />;
+  return (
+    <div id="snow" style={style}>
+      {options && (
+        <Snowfield
+          size={size}
+          {...options}
+          density={() => density}
+          className="flakes"
+          onCreate={onCreate}
+        />
+      )}
+    </div>
+  );
 }
