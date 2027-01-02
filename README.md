@@ -194,9 +194,9 @@ You can pass any of these options:
 | `color`                | `"#fff"`                  | Any CSS colour except variables and `currentColor`        |
 | `opacity`              | `1`                       | From 0 to 1                                               |
 | `size`                 | `[0.5, 1]`                | How large the flakes are. See [Ranges](#ranges)           |
-| `speed`                | `[0.5, 2]`                | How fast the snow falls                                   |
-| `wind`                 | `[0.5, 1.5]`              | How fast it drifts sideways. Negative blows to the left   |
-| `sway`                 | `0.7`                     | How far flakes swing from side to side                    |
+| `speed`                | `[0.8, 1.6]`              | How fast the snow falls                                   |
+| `wind`                 | `[0.6, 1.6]`              | How fast it drifts sideways. Negative blows to the left   |
+| `sway`                 | `0.6`                     | How far flakes swing from side to side                    |
 | `spin`                 | `0.6`                     | How fast flakes turn. Has no visible effect on dots       |
 | `maxPixelRatio`        | `3`                       | Caps rendering resolution. Lower values reduce GPU work   |
 | `respectReducedMotion` | `true`                    | No snow for people who ask for less motion                |

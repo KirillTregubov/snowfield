@@ -93,7 +93,7 @@ const presets = {
     density: 0.3,
     size: [0.7, 1.5],
     speed: [0.4, 0.8],
-    wind: [0.1, 0.4],
+    wind: [0.2, 0.5],
     sway: 1.2,
     opacity: 0.7,
   },
@@ -116,7 +116,7 @@ const presets = {
     spin: 1.5,
     opacity: 0.75,
   },
-  Giant: { density: 0.2, size: [3.6, 5], speed: [0.4, 0.8], wind: [0.5, 1.5], sway: 1 },
+  Giant: { density: 0.2, size: [3.6, 5], speed: [0.4, 0.8], wind: [0.3, 0.8], sway: 1 },
 };
 
 /** Shown instead of the option's own name. */
