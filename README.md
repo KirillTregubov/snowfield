@@ -41,28 +41,52 @@ button.addEventListener("click", () => {
 });
 ```
 
-## Reference
+To show it only in winter, and not download it the rest of the year:
 
-### `createSnow(element, options?)`
+```ts
+const winter = [11, 0, 1]; // December to February, as months start at 0
+if (winter.includes(new Date().getMonth())) {
+  const { createSnow } = await import("snowfield");
+  createSnow(document.body);
+}
+```
 
-Pass `document.body` to cover the window, above everything else on the page. The snow is fixed to the window, not the full height of the page.
+### Placement
 
-To snow only inside an element, pass one with a size and a `position` other than `static`, such as `relative`. The snow is clipped to it, so the element doesn't need `overflow: hidden`.
+The snow covers the element you pass to `createSnow`.
 
-For snow behind your content, pass an element that fills the window underneath it:
+**Over the whole window:** pass `document.body`. The snow is above everything else, and stays in place as the page scrolls.
+
+**Inside an element:** give it a `position`, such as `relative`. The snow is clipped to it, so it doesn't need `overflow: hidden`.
+
+```html
+<div id="snow" style="position: relative">Your content</div>
+```
+
+```ts
+const element = document.getElementById("snow");
+if (element) createSnow(element);
+```
+
+**Behind your content:** pass an empty element that fills the window. Set the page's background on `html`, because one on `body` or a wrapper can cover the snow.
 
 ```html
 <div id="snow" style="position: fixed; inset: 0; z-index: -1"></div>
 ```
 
-```ts
-const background = document.getElementById("snow");
-if (background) createSnow(background);
+**On top of your content:** the same, but with `pointer-events: none`, or the element would block clicks on the page.
+
+```html
+<div id="snow" style="position: fixed; inset: 0; z-index: 10; pointer-events: none"></div>
 ```
 
-Set the page's background on `html`, because a background on your content covers the snow.
+## Reference
 
-All options are optional:
+### `createSnow(element, options?)`
+
+Shows snow on `element`. See [Placement](#placement) for which one to pass.
+
+You can pass any of these options:
 
 | Option                 | Default                   | Description                                               |
 | ---------------------- | ------------------------- | --------------------------------------------------------- |
