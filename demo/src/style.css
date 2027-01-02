@@ -1113,7 +1113,9 @@ footer img {
 
 footer p {
   --ring: color-mix(in srgb, var(--night) 60%, transparent);
-  /* Reaches under the image, or Safari can show a hairline of the sky between them. */
+  /* Reaches under the image, or Safari can show a hairline of the sky between them.
+     In the image, only the front hill reaches the bottom, or the ones behind it can
+     show there too. */
   margin-top: -1px;
   padding: calc(0.5rem + 1px) var(--gutter) max(2rem, env(safe-area-inset-bottom));
   color: var(--night);
