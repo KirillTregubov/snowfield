@@ -1,13 +1,17 @@
 {
   "name": "snowfield",
   "version": "0.1.0",
-  "description": "Falling snow for any website. Rendered with WebGL2, in a worker in most browsers.",
+  "description": "Falling snow for any website, with components for React, Vue, Svelte and Solid.",
   "keywords": [
     "animation",
     "christmas",
+    "react",
     "snow",
     "snowfall",
     "snowflakes",
+    "solid",
+    "svelte",
+    "vue",
     "webgl",
     "webgl2",
     "winter",
@@ -38,6 +42,29 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./vue": {
+      "types": "./dist/vue.d.ts",
+      "default": "./dist/vue.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte.d.ts",
+      "svelte": "./dist/svelte.js",
+      "default": "./dist/svelte.js"
+    },
+    "./solid": {
+      "types": "./dist/solid.d.ts",
+      "solid": "./dist/solid.jsx",
+      "default": "./dist/solid.jsx"
+    },
+    "./solid1": {
+      "types": "./dist/solid1.d.ts",
+      "solid": "./dist/solid1.jsx",
+      "default": "./dist/solid1.jsx"
+    },
     "./worker.js": "./dist/worker.js",
     "./package.json": "./package.json"
   },
@@ -45,7 +72,7 @@
     "dev": "bun run --cwd demo dev",
     "build": "tsdown",
     "prepack": "tsdown",
-    "typecheck": "tsc && tsc -p src",
+    "typecheck": "tsc && tsc -p src && tsc -p src/tsconfig.solid1.json",
     "lint": "oxlint --deny-warnings",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -60,16 +87,51 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "@solidjs/web": "^2.0.6",
     "@types/node": "^26.6.12",
     "@types/pngjs": "^6.0.5",
+    "@types/react": "^19.3.4",
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "pngjs": "^7.0.0",
     "publint": "^0.3.25",
+    "react": "^19.3.1",
     "release-it": "^21.3.0",
     "rolldown": "^1.6.0",
+    "solid-js": "^2.0.6",
+    "solid1": "npm:solid-js@^1.9.21",
+    "svelte": "^5.64.0",
     "tsdown": "^0.23.13",
     "typescript": "^7.1.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "vue": "^3.5.49"
+  },
+  "peerDependencies": {
+    "@solidjs/web": "^2.0.0",
+    "@types/react": "^18.0.0 || ^19.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "solid-js": "^1.7.2 || ^2.0.0",
+    "svelte": "^5.0.0",
+    "vue": "^3.2.25"
+  },
+  "peerDependenciesMeta": {
+    "@solidjs/web": {
+      "optional": true
+    },
+    "@types/react": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "solid-js": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
   }
 }

@@ -26,7 +26,12 @@ const config: PlaywrightTestConfig = defineConfig({
       // Firefox sometimes can't start WebGL on a machine without a graphics card.
       retries: process.env.CI && browserName === "firefox" ? 1 : 0,
       // Snow behaves the same in every app. Starting it doesn't.
-      testIgnore: app.name === "html" ? [] : ["**/snow.spec.ts"],
+      testIgnore: [
+        ...(app.name === "html" ? [] : ["**/snow.spec.ts"]),
+        // How the worker loads depends on the build tool, not on the framework.
+        ...(app.oldest ? ["**/worker.spec.ts"] : []),
+        ...(app.component ? [] : ["**/component.spec.ts"]),
+      ],
       use: {
         browserName,
         baseURL: `http://localhost:${portOf(app)}`,

@@ -4,8 +4,11 @@
     "target": "ES2022",
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "types": [],
+    "jsx": "preserve",
+    "jsxImportSource": "@solidjs/web",
     "declaration": true,
     "isolatedDeclarations": true
   },
-  "include": ["."]
+  "include": ["."],
+  "exclude": ["solid1.tsx"]
 }

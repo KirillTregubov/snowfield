@@ -27,16 +27,16 @@ export interface SnowSettings {
   size?: number | MinMax | undefined;
   /**
    * Multiplies how fast they fall. `[min, max]` multiplies the smallest by `min`
-   * and the largest by `max`. Defaults to `[0.5, 2]`.
+   * and the largest by `max`. Defaults to `[0.8, 1.6]`.
    */
   speed?: number | MinMax | undefined;
   /**
    * Multiplies how fast they drift sideways. Negative blows to the left. With
    * `[min, max]` each flake gets its own, so `[-1, 1]` blows both ways. Defaults to
-   * `[0.5, 1.5]`.
+   * `[0.6, 1.6]`.
    */
   wind?: number | MinMax | undefined;
-  /** Multiplies how far they swing from side to side. Defaults to 0.7. */
+  /** Multiplies how far they swing from side to side. Defaults to 0.6. */
   sway?: number | undefined;
   /** Multiplies how fast they turn. Defaults to 0.6. Has no visible effect on dots. */
   spin?: number | undefined;
@@ -107,9 +107,9 @@ export function resolveSettings(
     color = "#fff",
     opacity = 1,
     size = [0.5, 1],
-    speed = [0.5, 2],
-    wind = [0.5, 1.5],
-    sway = 0.7,
+    speed = [0.8, 1.6],
+    wind = [0.6, 1.6],
+    sway = 0.6,
     spin = 0.6,
     maxPixelRatio = 3,
   }: SnowSettings,

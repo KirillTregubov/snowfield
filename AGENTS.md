@@ -1,6 +1,6 @@
 # Working on snowfield
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout, commands and tests.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the layout, commands, tests and commit messages.
 
 ## Bundle size
 

@@ -115,9 +115,10 @@ export class SnowModel {
     const dt = Math.min(Math.max(seconds, 0), MAX_STEP);
     const { speed, wind, spin } = this.settings;
     this.#time += dt;
-    // Slow gusts shared by every flake, so the air seems to move as one.
+    // Slow gusts shared by every flake, so the air seems to move as one. Too weak a
+    // wind between them would drop every flake straight down at once.
     const t = this.#time;
-    const gust = 0.55 * Math.sin(t * 0.19) + 0.35 * Math.sin(t * 0.47 + 1.3);
+    const gust = 0.28 * Math.sin(t * 0.19) + 0.17 * Math.sin(t * 0.47 + 1.3);
     const fall = (clock: number, rate: number) => {
       const next = clock + dt * rate;
       return next < PERIOD * 2 ? next : next - PERIOD;
@@ -184,7 +185,9 @@ export class SnowModel {
     const clear = (MAX_SIZE * Math.max(3, this.settings.size[1])) / 2;
     flakes[o + 1] = y < margin - clear ? y : y - world.height;
     const fall = lerp(28, 50, depth) * vary(0.1);
-    const drift = lerp(10, 26, depth) * vary(0.5);
+    // Near flakes gain about as much drift as fall at the default speed. With less
+    // they would seem to drop. It hardly varies, as that would undo the wind's `min`.
+    const drift = lerp(9, 33, depth) * vary(0.1);
     flakes[o + 2] = (laps(fall, world.height) * world.height) / PERIOD;
     flakes[o + 3] = (laps(drift, world.width) * world.width) / PERIOD;
     // Sway: amplitude (px), frequency (turns/s), phase (turns)

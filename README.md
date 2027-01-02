@@ -4,7 +4,7 @@
 
 **[Try the demo](https://snowfield.kirilltregubov.com)**
 
-Falling snow for any website. It's drawn with WebGL2 in a web worker, so a busy page doesn't make it stutter. [Safari](#browser-support) draws it on the page instead.
+Falling snow for any website, with components for React, Vue, Svelte and Solid. It's drawn with WebGL2 in a web worker, so a busy page doesn't make it stutter. [Safari](#browser-support) draws it on the page instead.
 
 6.5 KB gzipped · no dependencies · clicks pass through · hidden from screen readers · pauses out of view · respects `prefers-reduced-motion`
 
@@ -15,6 +15,8 @@ npm install snowfield
 ```
 
 ## Usage
+
+Using React, Vue, Svelte or Solid? There's a [component](#frameworks) for each.
 
 Call `createSnow` with the element to show snow on. Use `document.body` for the whole window.
 
@@ -41,28 +43,149 @@ button.addEventListener("click", () => {
 });
 ```
 
-## Reference
+To show it only in winter, and not download it the rest of the year:
 
-### `createSnow(element, options?)`
+```ts
+const winter = [11, 0, 1]; // December to February, as months start at 0
+if (winter.includes(new Date().getMonth())) {
+  const { createSnow } = await import("snowfield");
+  createSnow(document.body);
+}
+```
 
-Pass `document.body` to cover the window, above everything else on the page. The snow is fixed to the window, not the full height of the page.
+### Placement
 
-To snow only inside an element, pass one with a size and a `position` other than `static`, such as `relative`. The snow is clipped to it, so the element doesn't need `overflow: hidden`.
+The snow covers the element you pass to `createSnow`.
 
-For snow behind your content, pass an element that fills the window underneath it:
+**Over the whole window:** pass `document.body`. The snow is above everything else, and stays in place as the page scrolls.
+
+**Inside an element:** give it a `position`, such as `relative`. The snow is clipped to it, so it doesn't need `overflow: hidden`.
+
+```html
+<div id="snow" style="position: relative">Your content</div>
+```
+
+```ts
+const element = document.getElementById("snow");
+if (element) createSnow(element);
+```
+
+**Behind your content:** pass an empty element that fills the window. Set the page's background on `html`, because one on `body` or a wrapper can cover the snow.
 
 ```html
 <div id="snow" style="position: fixed; inset: 0; z-index: -1"></div>
 ```
 
-```ts
-const background = document.getElementById("snow");
-if (background) createSnow(background);
+**On top of your content:** the same, but with `pointer-events: none`, or the element would block clicks on the page.
+
+```html
+<div id="snow" style="position: fixed; inset: 0; z-index: 10; pointer-events: none"></div>
 ```
 
-Set the page's background on `html`, because a background on your content covers the snow.
+## Frameworks
 
-All options are optional:
+Each framework has a `Snow` component that takes the same [options](#createsnowelement-options) as props. You can change any of them later except `worker` and `workerUrl`.
+
+Server rendering works too. The server sends an empty `<div>`, and the snow starts in the browser.
+
+### React
+
+Works with React 18 and 19.
+
+```jsx
+import { Snow } from "snowfield/react";
+
+<Snow style={{ position: "fixed" }} opacity={0.6} />;
+```
+
+### Vue
+
+Works with Vue 3.2.25 and up.
+
+```vue
+<script setup>
+import { Snow } from "snowfield/vue";
+</script>
+
+<template>
+  <Snow style="position: fixed" :opacity="0.6" />
+</template>
+```
+
+### Svelte
+
+Works with Svelte 5.
+
+```svelte
+<script>
+  import { Snow } from "snowfield/svelte";
+</script>
+
+<Snow style="position: fixed" opacity={0.6} />
+```
+
+### Solid
+
+Works with Solid 2. For Solid 1.7.2 and up, import from `snowfield/solid1` instead.
+
+```jsx
+import { Snow } from "snowfield/solid";
+
+<Snow style={{ position: "fixed" }} opacity={0.6} />;
+```
+
+### Placing the component
+
+The examples from here on are for React, but every framework has the same props. Clicks always go through the component to what's underneath.
+
+**Over the whole window:** use `position: fixed`, as in the examples above. If something on the page covers the snow, add a `z-index`.
+
+**Inside an element:** put `<Snow>` in it without a `style`, and give the element a `position`, such as `relative`.
+
+```jsx
+<div style={{ position: "relative" }}>
+  Your content
+  <Snow />
+</div>
+```
+
+**Behind your content:** add a `z-index` of `-1`. Set the page's background on `html`, because one on `body` or a wrapper can cover the snow.
+
+```jsx
+<Snow style={{ position: "fixed", zIndex: -1 }} />
+```
+
+### Hiding the snow
+
+If you remove the component, the snow disappears at once. To fade it out instead, use `hidden`:
+
+```jsx
+<Snow hidden={!snowing} />
+```
+
+### Using the snow object
+
+Use `onCreate` to get the snow object, such as to know when it has started. In Vue, it's `@create`.
+
+```jsx
+<Snow onCreate={async (snow) => console.log(await snow.ready)} />
+```
+
+It's the same object that `createSnow` [returns](#createsnowelement-options), so you can also call `hide()` and `show()`. Leave `update()` and `destroy()` to the component.
+
+Its type is `Snowfield`:
+
+```ts
+import type { Snowfield } from "snowfield/react";
+```
+
+## Reference
+
+### `createSnow(element, options?)`
+
+Shows snow on `element`. See [Placement](#placement) for which one to pass.
+
+You can pass any of these options:
 
 | Option                 | Default                   | Description                                               |
 | ---------------------- | ------------------------- | --------------------------------------------------------- |
@@ -71,9 +194,9 @@ All options are optional:
 | `color`                | `"#fff"`                  | Any CSS colour except variables and `currentColor`        |
 | `opacity`              | `1`                       | From 0 to 1                                               |
 | `size`                 | `[0.5, 1]`                | How large the flakes are. See [Ranges](#ranges)           |
-| `speed`                | `[0.5, 2]`                | How fast the snow falls                                   |
-| `wind`                 | `[0.5, 1.5]`              | How fast it drifts sideways. Negative blows to the left   |
-| `sway`                 | `0.7`                     | How far flakes swing from side to side                    |
+| `speed`                | `[0.8, 1.6]`              | How fast the snow falls                                   |
+| `wind`                 | `[0.6, 1.6]`              | How fast it drifts sideways. Negative blows to the left   |
+| `sway`                 | `0.6`                     | How far flakes swing from side to side                    |
 | `spin`                 | `0.6`                     | How fast flakes turn. Has no visible effect on dots       |
 | `maxPixelRatio`        | `3`                       | Caps rendering resolution. Lower values reduce GPU work   |
 | `respectReducedMotion` | `true`                    | No snow for people who ask for less motion                |
@@ -139,6 +262,12 @@ If a worker can't be used, the page draws the snow instead. It looks the same, b
 Safari, and every browser on iOS, draws on the page by default. Safari doesn't sync a worker's frames with the screen, so the snow would stutter even when the page isn't busy. Set `worker` to `true` to use one anyway, or to `false` to draw on the page in every browser.
 
 The package is ESM only. `require()` needs Node 20.19+ or 22.12+.
+
+Parcel 2 ignores `exports` in packages by default. `snowfield` itself works anyway, but framework imports such as `snowfield/react` need this in your app's `package.json`:
+
+```json
+{ "@parcel/resolver-default": { "packageExports": true } }
+```
 
 ## Hosting the worker yourself
 

@@ -93,7 +93,7 @@ const presets = {
     density: 0.3,
     size: [0.7, 1.5],
     speed: [0.4, 0.8],
-    wind: [0.1, 0.4],
+    wind: [0.2, 0.5],
     sway: 1.2,
     opacity: 0.7,
   },
@@ -116,7 +116,7 @@ const presets = {
     spin: 1.5,
     opacity: 0.75,
   },
-  Giant: { density: 0.2, size: [3.6, 5], speed: [0.4, 0.8], wind: [0.5, 1.5], sway: 1 },
+  Giant: { density: 0.2, size: [3.6, 5], speed: [0.4, 0.8], wind: [0.3, 0.8], sway: 1 },
 };
 
 /** Shown instead of the option's own name. */
@@ -474,8 +474,28 @@ for (const button of document.querySelectorAll("[data-copy]")) {
   });
 }
 
+const root = document.documentElement;
+const barName = document.querySelector("nav .name");
+// Shows the name in the bar once less than 60% of the large one is below the bar.
+let placed = false;
+new IntersectionObserver(
+  (entries) => {
+    const { intersectionRatio, boundingClientRect, rootBounds } = entries.at(-1);
+    // In a short window, the bottom can cut the large name off too.
+    const isPast = intersectionRatio < 0.6 && boundingClientRect.top < rootBounds.top;
+    root.classList.toggle("past-title", isPast);
+    // The page can open partway down, where the name should already be there.
+    if (!placed) for (const fade of barName.getAnimations()) fade.finish();
+    placed = true;
+  },
+  {
+    rootMargin: `-${document.querySelector("nav").offsetHeight}px 0px 0px`,
+    threshold: [0, 0.6],
+  },
+).observe(document.querySelector("h1"));
+
 // This is already the home page, so scroll up instead of loading it again.
-document.querySelector("nav .name").addEventListener("click", (event) => {
+barName.addEventListener("click", (event) => {
   // Leave opening it in a new tab or window to the browser.
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
@@ -485,7 +505,6 @@ document.querySelector("nav .name").addEventListener("click", (event) => {
 // In Safari on iOS, the bottom bar and the space past the end of the page take the
 // footer's color, while the top bar keeps the page's. These go after the body to
 // stay above the snow, or Safari would look at the snow instead.
-const root = document.documentElement;
 for (const edge of ["top", "bottom"]) {
   const barColor = document.createElement("div");
   barColor.className = `bar-color ${edge}`;

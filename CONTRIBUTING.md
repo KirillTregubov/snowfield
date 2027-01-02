@@ -16,9 +16,9 @@ bun run verify       # all the checks and tests
 
 Run `check` and `test` as you work, and `verify` before sending a change.
 
-- `src/core` is the library.
+- `src/core` is the library. The other files in `src` are the framework adapters, which only pass settings to it.
 - `demo` is the website. `bun run --cwd demo preview:render` remakes the README's GIF and the site's link preview. It needs ffmpeg.
-- `playground` has small apps for each build tool.
+- `playground` has small apps for each build tool and framework. The `-oldest` ones only hold the oldest versions we support, which must match `peerDependencies`.
 - `tests` has the unit, package, browser and device tests.
 
 ## Browser tests
@@ -54,6 +54,23 @@ bun run test:device 192.168.1.20
 ```
 
 Only do this on a network you trust: while it runs, others on it can open the test apps too.
+
+## Commit messages
+
+Start with the area you changed, then say what the commit does:
+
+```
+core: draw on the page in Safari
+readme: explain where to put the snow
+```
+
+- Areas are `core`, `react`, `vue`, `svelte`, `solid`, `adapters` for several of those, `demo`, `playground`, `tests`, `ci`, `release`, `readme`, `docs` and `deps`. Use the main one if there are several, or none if nothing fits.
+- Write the rest in lowercase, as an instruction: "add", not "added" or "adds".
+- Leave out types such as `feat` and `fix`. The area says more, as [this post explains](https://sumnerevans.com/posts/software-engineering/stop-using-conventional-commits/).
+- Most commits need no body. Add one only for a reason the diff doesn't show, such as what was going wrong, in a sentence or two. Don't describe the change or repeat the first line.
+- For a breaking change, add a line to the body that starts with `Breaking:` and says what to do about it.
+
+`bun run release` writes its own message, such as "Release v0.1.0".
 
 ## Releasing
 
@@ -103,7 +120,7 @@ The workflow signs in to npm as a [trusted publisher](https://docs.npmjs.com/tru
 ```sh
 npm trust list snowfield
 npm trust revoke snowfield --id <trust-id>
-npm trust github snowfield --file release.yml --repo KirillTregubov/snowfield --allow-stage-publish
+npm trust github snowfield --file release.yml --allow-stage-publish
 ```
 
-A new connection expires unless it's used within two days.
+npm reads the repository from `package.json`, so update that first if it was renamed. A new connection expires unless it's used within two days.

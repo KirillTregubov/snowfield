@@ -5,6 +5,8 @@ updates:
     directories: ["/", "/.github/actions/setup"]
     schedule:
       interval: monthly
+    commit-message:
+      prefix: ci
     groups:
       actions:
         patterns: ["*"]

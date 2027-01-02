@@ -25,7 +25,9 @@
   /* The page reaches the edges of the screen. Text stays clear of the notch. */
   --gutter: max(clamp(1.25rem, 5vw, 3rem), env(safe-area-inset-left), env(safe-area-inset-right));
   --title: clamp(3.75rem, 10vw, 7.5rem);
+  /* For feedback such as hovering, and for what slides or springs back. */
   --quick: 80ms cubic-bezier(0.4, 0, 0.2, 1);
+  --move: 160ms cubic-bezier(0.23, 1, 0.32, 1);
   /* The height of the bar. */
   --bar: 3.75rem;
   /* Fits two numbers like -1.5 and 2.5. */
@@ -116,6 +118,15 @@ nav .name {
   font-size: 1.1875rem;
   font-weight: 600;
   letter-spacing: -0.03em;
+  /* Slower than the page's other timings, which are too short to see a fade in. */
+  --fade: 120ms ease-out;
+  transition:
+    background-color var(--quick),
+    box-shadow var(--quick),
+    transform var(--quick),
+    opacity var(--fade),
+    translate var(--fade),
+    visibility var(--fade);
 }
 
 nav svg {
@@ -124,29 +135,32 @@ nav svg {
   fill: currentcolor;
 }
 
-/* The bar and the name appear as the large name scrolls away. Without support
-   for this, both always show. */
-@supports (animation-timeline: scroll()) and (timeline-scope: --title) {
-  body {
-    timeline-scope: --title;
+/* The name appears once the large one has scrolled away. This takes the same time
+   however fast the scroll, or a quick one would skip it. Without JavaScript, it
+   always shows. */
+.past-title nav .name {
+  --fade: 180ms ease-out;
+}
+
+@media (scripting: enabled) {
+  html:not(.past-title) nav .name {
+    visibility: hidden;
+    opacity: 0;
   }
 
-  h1 {
-    view-timeline: --title;
-    /* The large name leaves under the bar, not at the top of the window. */
-    view-timeline-inset: var(--bar) 0;
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.past-title) nav .name {
+      translate: 0 4px;
+    }
   }
+}
 
+/* The bar itself follows the scroll. Without support for this, it always shows. */
+@supports (animation-timeline: scroll()) {
   nav {
     animation: bar linear both;
     animation-timeline: scroll();
     animation-range: 0 30px;
-  }
-
-  nav .name {
-    animation: name linear both;
-    animation-timeline: --title;
-    animation-range: exit 30% exit 55%;
   }
 }
 
@@ -155,13 +169,6 @@ nav svg {
     background: transparent;
     backdrop-filter: blur(0);
     border-color: transparent;
-  }
-}
-
-@keyframes name {
-  from {
-    visibility: hidden;
-    opacity: 0;
   }
 }
 
@@ -378,19 +385,18 @@ pre {
 /* The side in front arrives first, so it stretches on the way. */
 @media (prefers-reduced-motion: no-preference) {
   [data-moving] {
-    --front: 160ms cubic-bezier(0.23, 1, 0.32, 1);
     --back: 260ms cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   [data-moving="right"]::before {
     transition:
       left var(--back),
-      right var(--front);
+      right var(--move);
   }
 
   [data-moving="left"]::before {
     transition:
-      left var(--front),
+      left var(--move),
       right var(--back);
   }
 }
@@ -924,7 +930,7 @@ form output code {
   transition:
     background-color var(--quick),
     box-shadow var(--quick),
-    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+    transform var(--move);
 }
 
 .copy:is(:hover, :active) {
@@ -1113,7 +1119,9 @@ footer img {
 
 footer p {
   --ring: color-mix(in srgb, var(--night) 60%, transparent);
-  /* Reaches under the image, or Safari can show a hairline of the sky between them. */
+  /* Reaches under the image, or Safari can show a hairline of the sky between them.
+     In the image, only the front hill reaches the bottom, or the ones behind it can
+     show there too. */
   margin-top: -1px;
   padding: calc(0.5rem + 1px) var(--gutter) max(2rem, env(safe-area-inset-bottom));
   color: var(--night);

@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["unicorn", "typescript", "oxc"],
+  "categories": { "correctness": "warn" },
+  "overrides": [
+    {
+      // The rules of React and its compiler, which skips components that break them.
+      "files": ["src/react.tsx", "playground/{react,next}/**"],
+      "plugins": ["react"],
+      "rules": {
+        "react/exhaustive-deps": "error",
+        "react/rules-of-hooks": "error",
+        "react/globals": "error",
+        "react/immutability": "error",
+        "react/incompatible-library": "error",
+        "react/invariant": "error",
+        "react/preserve-manual-memoization": "error",
+        "react/purity": "error",
+        "react/refs": "error",
+        "react/rule-suppression": "error",
+        "react/set-state-in-effect": "error",
+        "react/set-state-in-render": "error",
+        "react/static-components": "error",
+        "react/syntax": "error",
+        "react/todo": "error",
+        "react/unsupported-syntax": "error"
+      }
+    }
+  ]
+}

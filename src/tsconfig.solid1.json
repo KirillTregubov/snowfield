@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "jsxImportSource": "solid-js",
+    // Both versions are installed, and `solid-js` is Solid 2.
+    "paths": {
+      "solid-js": ["../node_modules/solid1/types/index.d.ts"],
+      "solid-js/jsx-runtime": ["../node_modules/solid1/types/jsx.d.ts"]
+    }
+  },
+  "include": [],
+  "files": ["solid1.tsx"]
+}

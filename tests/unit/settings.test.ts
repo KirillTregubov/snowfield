@@ -32,9 +32,9 @@ test("missing and undefined settings use the defaults", () => {
   expect(defaults).toMatchObject({
     shape: "flake",
     size: [0.5, 1],
-    speed: [0.5, 2],
-    wind: [0.5, 1.5],
-    sway: 0.7,
+    speed: [0.8, 1.6],
+    wind: [0.6, 1.6],
+    sway: 0.6,
     spin: 0.6,
   });
   expect(defaults.density).toBe(defaultDensity(laptop));
